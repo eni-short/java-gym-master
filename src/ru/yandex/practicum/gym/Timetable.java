@@ -8,7 +8,7 @@ public class Timetable {
 
     public Timetable() {
         this.timetable = new HashMap<>();
-        for(DayOfWeek day : DayOfWeek.values()) {
+        for (DayOfWeek day : DayOfWeek.values()) {
             timetable.put(day, new TreeMap<>());
         }
     }
@@ -50,7 +50,7 @@ public class Timetable {
 	public List<CounterOfTrainings> getCountByCoaches() {
 		List<CounterOfTrainings> countByCoaches = new ArrayList<>();
 		Map<Coach, CounterOfTrainings> countByCoachesMap = new HashMap<>();
-		for(DayOfWeek day : DayOfWeek.values()) {
+		for (DayOfWeek day : DayOfWeek.values()) {
 			TreeMap<TimeOfDay, List<TrainingSession>> trainingSessionsForDay  = getTrainingSessionsForDay(day);
 			if (trainingSessionsForDay == null) {
 				continue;
