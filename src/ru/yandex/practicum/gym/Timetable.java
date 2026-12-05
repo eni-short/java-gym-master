@@ -38,13 +38,19 @@ public class Timetable {
 	}
 
 	public TreeMap<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
-		//как реализовать, тоже непонятно, но сложность должна быть О(1)
-		return timetable.get(dayOfWeek);
+		TreeMap<TimeOfDay, List<TrainingSession>> trainingsForDay = timetable.get(dayOfWeek);
+		if (trainingsForDay == null) {
+			return new TreeMap<>();
+		}
+		return trainingsForDay;
 	}
 
 	public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
-		//как реализовать, тоже непонятно, но сложность должна быть О(1)
-		return timetable.get(dayOfWeek).get(timeOfDay);
+		TreeMap<TimeOfDay, List<TrainingSession>> trainingsForDay = timetable.get(dayOfWeek);
+		if (trainingsForDay == null) {
+			return Collections.emptyList();
+		}
+		return trainingsForDay.getOrDefault(timeOfDay, Collections.emptyList());
 	}
 
 	public List<CounterOfTrainings> getCountByCoaches() {
@@ -52,7 +58,7 @@ public class Timetable {
 		Map<Coach, CounterOfTrainings> countByCoachesMap = new HashMap<>();
 		for (DayOfWeek day : DayOfWeek.values()) {
 			TreeMap<TimeOfDay, List<TrainingSession>> trainingSessionsForDay  = getTrainingSessionsForDay(day);
-			if (trainingSessionsForDay == null) {
+			if (trainingSessionsForDay.isEmpty()) {
 				continue;
 			}
 			for (List<TrainingSession> trainingSessions : trainingSessionsForDay.values()) {
